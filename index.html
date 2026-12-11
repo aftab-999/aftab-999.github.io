@@ -25,7 +25,7 @@
 
   <figure class="hero">
     <img src="assets/schematic.png" width="1482" height="848" alt="Schematic sheet for the BlackBox-RT sensor node, showing the STM32F103C8T6 core, the sensor block, connectors and LEDs, the RS-485 Modbus RTU transceiver, the 24 V input protection and 5 V buck, and the 3V3 regulator.">
-    <figcaption>BlackBox-RT industrial sensor node, sheet 1 of 1: 24 V input protection and a 5 V buck, the 3V3 rail, the STM32F103 core, the sensor block, connectors and LEDs, and the RS-485 Modbus RTU transceiver. The tested firmware reads an analog sensor on the ADC; this v2 board design uses an LIS3DH over I2C. Designed in EasyEDA and checked in simulation; the board is not built yet.</figcaption>
+    <figcaption>BlackBox-RT industrial sensor node, sheet 1 of 1: 24 V input protection and a 5 V buck, the 3V3 rail, the STM32F103 core, the sensor block, connectors and LEDs, and the RS-485 Modbus RTU transceiver. The tested firmware reads an analog sensor on the ADC; this v2 board design uses an LIS3DH over I2C. The schematic and component placement are done, routing is pending, and the board is not built.</figcaption>
   </figure>
 
   <div class="contact">
@@ -37,16 +37,16 @@
   <section class="group">
     <p class="group-label">Status of each</p>
     <h2 class="group-heading">Projects</h2>
-    <p class="p">Each project states its own status: built and working, built, designed and not yet built, or still in bring-up. Nothing here is claimed as finished that is not.</p>
+    <p class="p">Each project states its own status: built and working, built, or designed and not yet built. Nothing here is claimed as finished that is not.</p>
   </section>
 
   <section class="project">
     <p class="group-label">Project 01</p>
     <h3 class="project-name">BlackBox-RT, fault-tolerant sensor node</h3>
-    <p class="status status-progress">PC-tested, hardware bring-up in progress</p>
-    <p class="tech">STM32F103 &middot; bare-metal C &middot; EasyEDA schematic and PCB</p>
+    <p class="status status-progress">Firmware PC-tested, board not built</p>
+    <p class="tech">STM32F103 &middot; bare-metal C &middot; schematic and PCB layout</p>
     <p class="p">About 1,050 lines of bare-metal C. Impact detection from an analog accelerometer on the ADC, event logging to flash that survives a power cut in the middle of a write, a Modbus RTU slave over RS-485 and a UART console, a scheduler and a watchdog, and no malloc anywhere.</p>
-    <p class="p">The host test suite runs 10,270 checks, including 180 power-failure cases, and they pass. The schematic and PCB are designed in EasyEDA. Hardware bring-up is in progress, so the firmware has not run on the board yet.</p>
+    <p class="p">The host test suite runs 10,270 checks, including 180 power-failure cases, on a PC, and they pass. The v2 board's schematic and component placement are done; routing is pending. No board has been built, so the firmware has not run on hardware yet.</p>
   </section>
 
   <section class="project">
