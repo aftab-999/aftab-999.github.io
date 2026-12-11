@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aftab Faras, embedded firmware engineer</title>
+<meta name="description" content="Embedded firmware in bare-metal C on STM32, ESP32, PIC and AVR. Six projects with their real status, from a fault-tolerant sensor node to a built walkie-talkie.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aftab Faras, embedded firmware engineer">
+<meta property="og:description" content="Embedded firmware in bare-metal C on STM32, ESP32, PIC and AVR. Six projects with their real status.">
+<meta property="og:image" content="https://aftab-999.github.io/assets/schematic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="head">
+    <h1 class="title">Aftab Faras</h1>
+    <p class="fact">Embedded firmware in bare-metal C on STM32, ESP32, PIC and AVR</p>
+    <p class="intro">I write firmware close to the hardware: register-level drivers, boards brought up from the schematic, and faults chased down to a pin. I am looking for an embedded firmware role in product R&amp;D.</p>
+  </header>
+
+  <figure class="hero">
+    <img src="assets/schematic.png" width="1482" height="848" alt="Schematic sheet for the BlackBox-RT sensor node, showing the STM32F103C8T6 core, the sensor block, connectors and LEDs, the RS-485 Modbus RTU transceiver, the 24 V input protection and 5 V buck, and the 3V3 regulator.">
+    <figcaption>BlackBox-RT industrial sensor node, sheet 1 of 1: 24 V input protection and a 5 V buck, the 3V3 rail, the STM32F103 core, the sensor block, connectors and LEDs, and the RS-485 Modbus RTU transceiver. The tested firmware reads an analog sensor on the ADC; this v2 board design uses an LIS3DH over I2C. Designed in EasyEDA and checked in simulation; the board is not built yet.</figcaption>
+  </figure>
+
+  <div class="contact">
+    <div><span class="contact-label">GitHub</span><a href="https://github.com/aftab-999">github.com/aftab-999</a></div>
+    <div><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/aftabfaras">linkedin.com/in/aftabfaras</a></div>
+    <div><span class="contact-label">Email</span><a href="mailto:aftabfaras27@gmail.com">aftabfaras27@gmail.com</a></div>
+  </div>
+
+  <section class="group">
+    <p class="group-label">Status of each</p>
+    <h2 class="group-heading">Projects</h2>
+    <p class="p">Each project states its own status: built and working, built, designed and not yet built, or still in bring-up. Nothing here is claimed as finished that is not.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 01</p>
+    <h3 class="project-name">BlackBox-RT, fault-tolerant sensor node</h3>
+    <p class="status status-progress">PC-tested, hardware bring-up in progress</p>
+    <p class="tech">STM32F103 &middot; bare-metal C &middot; EasyEDA schematic and PCB</p>
+    <p class="p">About 1,050 lines of bare-metal C. Impact detection from an analog accelerometer on the ADC, event logging to flash that survives a power cut in the middle of a write, a Modbus RTU slave over RS-485 and a UART console, a scheduler and a watchdog, and no malloc anywhere.</p>
+    <p class="p">The host test suite runs 10,270 checks, including 180 power-failure cases, and they pass. The schematic and PCB are designed in EasyEDA. Hardware bring-up is in progress, so the firmware has not run on the board yet.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 02</p>
+    <h3 class="project-name">STM32 walkie-talkie</h3>
+    <p class="status status-built">Built and working</p>
+    <p class="tech">STM32F103C8T6 &middot; NRF24L01+ &middot; bare-metal C</p>
+    <p class="p">A two-way wireless voice link on an STM32F103. I wrote the SPI driver for the NRF24L01+ myself instead of using a library, sampled and replayed voice through PWM, and handled packet loss so the link stays usable when the radio drops frames.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 03</p>
+    <h3 class="project-name">Robo Sumo robot</h3>
+    <p class="status status-built">Built and working</p>
+    <p class="tech">ESP32 &middot; two BTS7960 drivers &middot; Wi-Fi control</p>
+    <p class="p">A competition sumo robot built with the school team. I wrote the ESP32 firmware for Wi-Fi control and motor drive. One drive channel was dead: I traced it to a fault in the motor driver, fixed it, and verified the fix in the arena.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 04</p>
+    <h3 class="project-name">FM transceiver</h3>
+    <p class="status status-design">Designed and code-complete, not built</p>
+    <p class="tech">PIC16F877A &middot; TEA5767 and KT0803L over I2C &middot; OLED on SPI &middot; KiCad</p>
+    <p class="p">A PIC16F877A controlling a TEA5767 FM receiver and a KT0803L FM transmitter over I2C, with an OLED display on SPI, on a custom multilayer PCB. A KiCad project and XC8 firmware exist, with an eleven-stage bench test plan.</p>
+    <p class="p">Nothing has been fabricated or soldered and no firmware has run on silicon. The frequency arithmetic is checked against both datasheets by a host test, which passes.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 05</p>
+    <h3 class="project-name">Car black box</h3>
+    <p class="status status-built">Built</p>
+    <p class="tech">PIC16F877A &middot; DS1307 RTC &middot; external I2C EEPROM &middot; LCD</p>
+    <p class="p">Logs driving data such as speed, gear shifts and event time, for vehicle monitoring and maintenance. It can be extended into an IoT system for real-time cloud monitoring.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 06</p>
+    <h3 class="project-name">C and Linux projects</h3>
+    <p class="status status-built">Built</p>
+    <p class="tech">C &middot; data structures &middot; Linux</p>
+    <p class="p">Console programs in C on Linux: an arbitrary precision calculator that works on numbers far larger than any built-in type, an inverted search index that maps a word to every file containing it, an address book with add, delete, search and update backed by file storage, and LSB image steganography that hides a message in the low bits of an image.</p>
+  </section>
+
+  <section class="group">
+    <p class="group-label">Where I have worked</p>
+    <h2 class="group-heading">Experience</h2>
+    <div class="job">
+      <h3 class="job-title">Computer and robotics teacher, Yashoda Sadhana English Medium, Satara</h3>
+      <p class="job-dates">Aug 2026 to present</p>
+      <ul>
+        <li>Teaching computer, coding and robotics to school students, and setting robotics and computer question papers for classes I to VIII.</li>
+        <li>Guiding students in building working robots and electronics projects, including the school Robo Sumo team.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3 class="job-title">Coding instructor, BrightCHAMPS</h3>
+      <p class="job-dates">May 2026 to present</p>
+      <ul>
+        <li>Teaching online coding classes in Python, C, C++, Scratch, Roblox and block-based programming.</li>
+        <li>Teaching programming fundamentals through interactive projects and practical activities.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3 class="job-title">Advanced Embedded Systems trainee, Emertxe Information Technologies, Bangalore</h3>
+      <p class="job-dates">Oct 2025 to Jul 2026</p>
+      <ul>
+        <li>A ten-month hands-on program: Embedded C, Embedded Linux, data structures, Linux threads and IPC.</li>
+        <li>Microcontrollers, communication protocols and hardware interfacing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group">
+    <p class="group-label">What I work with</p>
+    <h2 class="group-heading">Skills</h2>
+    <dl class="spec">
+      <div><dt>Languages</dt><dd>C, Embedded C, C++, Python, data structures, Linux systems programming</dd></div>
+      <div><dt>Microcontrollers</dt><dd>STM32F103 (ARM Cortex-M3), ESP32, PIC16F877A, ATmega8A, Arduino</dd></div>
+      <div><dt>Protocols</dt><dd>UART, SPI, I2C, CAN, GPIO, PWM, ADC, timers and interrupts</dd></div>
+      <div><dt>Tools</dt><dd>MPLAB X, XC8, GCC, EasyEDA (schematic and PCB design)</dd></div>
+      <div><dt>Embedded practice</dt><dd>Register-level bare-metal programming, custom peripheral drivers, OLED, CLCD and sensor interfacing, motor driver control, hardware bring-up and board-level debugging</dd></div>
+    </dl>
+  </section>
+
+  <section class="group">
+    <p class="group-label">Qualifications</p>
+    <h2 class="group-heading">Education</h2>
+    <div class="rows">
+      <div class="row"><div class="row-main"><span class="row-name">B.Tech, 7.20 CGPA</span><span class="row-detail">Karmaveer Bhaurao Patil College of Engineering, Satara</span></div><span class="row-value">July 2025</span></div>
+      <div class="row"><div class="row-main"><span class="row-name">HSC, 93.20%</span><span class="row-detail">Yashwantrao Chavan Institute of Science, Satara</span></div><span class="row-value">August 2021</span></div>
+      <div class="row"><div class="row-main"><span class="row-name">SSC, 87.40%</span><span class="row-detail">Bharat English Medium School, Satara</span></div><span class="row-value">March 2019</span></div>
+    </div>
+    <p class="cert"><span class="cert-label">Certification</span>ECEP, Emertxe Certified Embedded Professional, Emertxe Information Technologies</p>
+  </section>
+
+  <p class="closing">Project statuses checked 11 Dec 2026. BlackBox-RT has not run on hardware and the FM transceiver has not been built.</p>
+
+</main>
+</body>
+</html>
