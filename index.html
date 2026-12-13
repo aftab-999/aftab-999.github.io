@@ -25,7 +25,8 @@
 
   <figure class="hero">
     <img src="assets/schematic.png" width="1482" height="744" alt="Schematic sheet for the BlackBox-RT sensor node, showing the STM32F103C8T6 core, the sensor block, connectors and LEDs, the RS-485 Modbus RTU transceiver, the 24 V input protection and 5 V buck, and the 3V3 regulator.">
-    <figcaption>BlackBox-RT industrial sensor node, sheet 1 of 1: 24 V input protection and a 5 V buck, the 3V3 rail, the STM32F103 core, the sensor block, connectors and LEDs, and the RS-485 Modbus RTU transceiver. The tested firmware reads an analog sensor on the ADC; this v2 board design uses an LIS3DH over I2C. The schematic and component placement are done, routing is pending, and the board is not built.</figcaption>
+    <figcaption>BlackBox-RT industrial sensor node, sheet 1 of 1: 24 V input protection and a 5 V buck, the 3V3 rail, the STM32F103 core, the sensor block, connectors and LEDs, and the RS-485 Modbus RTU transceiver. The tested firmware reads an analog sensor on the ADC; this v2 board design uses an LIS3DH over I2C. The schematic and component placement are done, the board is routed on four layers with
+Gerbers generated, and it is not built.</figcaption>
   </figure>
 
   <div class="contact">
@@ -43,10 +44,12 @@
   <section class="project">
     <p class="group-label">Project 01</p>
     <h3 class="project-name">BlackBox-RT, fault-tolerant sensor node</h3>
-    <p class="status status-progress">Firmware PC-tested, board not built</p>
+    <p class="status status-progress">Firmware PC-tested, board routed, not built</p>
     <p class="tech">STM32F103 &middot; bare-metal C &middot; schematic and component placement</p>
     <p class="p">About 1,050 lines of bare-metal C. Impact detection from an analog accelerometer on the ADC, event logging to flash that survives a power cut in the middle of a write, a Modbus RTU slave over RS-485 and a UART console, a scheduler and a watchdog, and no malloc anywhere.</p>
-    <p class="p">The host test suite runs 10,270 checks, including 180 power-failure cases, on a PC, and they pass. The v2 board's schematic and component placement are done; routing is pending. No board has been built, so the firmware has not run on hardware yet.</p>
+    <p class="p">The host test suite runs 10,270 checks, including 180 power-failure cases, on a PC, and they pass. The v2 board is now routed on four layers: 59 parts, 35 nets, all closed, with the schematic,
+the Eagle files and the Gerbers in the repository. No board has been built, so the firmware has
+not run on hardware yet. <a href="https://github.com/aftab-999/blackbox-rt">Board, schematic and firmware</a>.</p>
   </section>
 
   <section class="project">
@@ -70,7 +73,7 @@
     <h3 class="project-name">FM transceiver</h3>
     <p class="status status-design">Designed and code-complete, not built</p>
     <p class="tech">PIC16F877A &middot; TEA5767 and KT0803L over I2C &middot; OLED on SPI &middot; KiCad</p>
-    <p class="p">A PIC16F877A controlling a TEA5767 FM receiver and a KT0803L FM transmitter over I2C, with an OLED display on SPI, on a custom multilayer PCB. A KiCad project and XC8 firmware exist, with an eleven-stage bench test plan.</p>
+    <p class="p">A PIC16F877A controlling a TEA5767 FM receiver and a KT0803L FM transmitter over I2C, with an OLED display on SPI, on a custom multilayer PCB. A KiCad project and XC8 firmware exist, with an eleven-stage bench test plan. <a href="https://github.com/aftab-999/FM-Transceiver-">Code and project files</a>.</p>
     <p class="p">Nothing has been fabricated or soldered and no firmware has run on silicon. The frequency arithmetic is checked against both datasheets by a host test, which passes.</p>
   </section>
 
@@ -79,7 +82,7 @@
     <h3 class="project-name">Car black box</h3>
     <p class="status status-built">Built</p>
     <p class="tech">PIC16F877A &middot; DS1307 RTC &middot; external I2C EEPROM &middot; LCD</p>
-    <p class="p">Logs driving data such as speed, gear shifts and event time, for vehicle monitoring and maintenance. It can be extended into an IoT system for real-time cloud monitoring.</p>
+    <p class="p">Logs driving data such as speed, gear shifts and event time, for vehicle monitoring and maintenance. It can be extended into an IoT system for real-time cloud monitoring. <a href="https://github.com/aftab-999/Car-Black-Box">Code</a>.</p>
   </section>
 
   <section class="project">
@@ -87,7 +90,52 @@
     <h3 class="project-name">C and Linux projects</h3>
     <p class="status status-built">Built</p>
     <p class="tech">C &middot; data structures &middot; Linux</p>
-    <p class="p">Console programs in C on Linux: an arbitrary precision calculator that works on numbers far larger than any built-in type, an inverted search index that maps a word to every file containing it, an address book with add, delete, search and update backed by file storage, and LSB image steganography that hides a message in the low bits of an image.</p>
+    <p class="p">Console programs in C on Linux: an arbitrary precision calculator that works on numbers far larger than any built-in type, an inverted search index that maps a word to every file containing it, an address book with add, delete, search and update backed by file storage, and LSB image steganography that hides a message in the low bits of an image. <a href="https://github.com/aftab-999/Arbitrary-Precision-Calculator">Calculator</a>, <a href="https://github.com/aftab-999/Inverted-Search">inverted search</a>, <a href="https://github.com/aftab-999/Address-Book">address book</a>, <a href="https://github.com/aftab-999/Image-Steganography">steganography</a>.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 07</p>
+    <h3 class="project-name">CAN motor-control node</h3>
+    <p class="status status-design">Designed and routed, not built</p>
+    <p class="tech">STM32F103C8T6 &middot; DRV8871 &middot; TJA1050 CAN 2.0B &middot; four-layer PCB &middot; Eagle</p>
+    <p class="p">A 24 V motor node: a DRV8871 H-bridge driving a brushed motor, a quadrature encoder on the timer's encoder mode, motor current through a 0.15 R shunt on the ADC, and CAN 2.0B at 500 kbit/s with split termination. 120 x 90 mm on four layers, 46 parts, 29 nets, all routed with a GND pour and a 3V3 plane.</p>
+    <p class="p">The control core, a PI velocity loop with anti-windup, a setpoint ramp and a current-limit trip, passes 306 host checks. The board is not built and the motor has never turned under this firmware, so the gains are a starting point, not a tuned set. <a href="https://github.com/aftab-999/embedded-board-projects/tree/main/p2-can-motor-node">Board, schematic and firmware</a>.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 08</p>
+    <h3 class="project-name">Battery LoRa sensor node</h3>
+    <p class="status status-design">Designed and routed, not built</p>
+    <p class="tech">STM32F103C8T6 &middot; RFM95W &middot; BME280 &middot; MCP73831 LiPo charger &middot; four-layer PCB &middot; Eagle</p>
+    <p class="p">A field node on one LiPo cell: a BME280 for temperature, humidity and pressure, an RFM95W sending over LoRa at 868.1 MHz, charging from USB through an MCP73831, and the cell's own voltage read back on the ADC. 100 x 80 mm on four layers, 39 parts, 26 nets.</p>
+    <p class="p">The node core, the payload frame with its checksum, a duty-cycle scheduler that survives the 32-bit second counter wrapping, and the BME280 compensation from the Bosch datasheet, passes 61 host checks. Stop mode with an RTC alarm wake is written but never run, and the battery reading is a formula, not a measurement. <a href="https://github.com/aftab-999/embedded-board-projects/tree/main/p3-lora-node">Board, schematic and firmware</a>.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 09</p>
+    <h3 class="project-name">24-bit analog DAQ</h3>
+    <p class="status status-design">Designed and routed, not built</p>
+    <p class="tech">STM32F103C8T6 &middot; ADS1256 24-bit ADC &middot; four-layer PCB &middot; Eagle</p>
+    <p class="p">Eight analog channels into an ADS1256 delta-sigma converter, an RC filter per channel, a 7.68 MHz crystal on the converter, and an SPI link to the MCU that streams millivolts over a serial console. 120 x 90 mm on four layers, 54 parts, 41 nets.</p>
+    <p class="p">The converter driver covers register frames, single-ended and differential MUX setup, PGA codes, 24-bit decode and the SELFOCAL offset readback, and passes 81 host checks. The absolute accuracy is limited by the 2.5 V regulator feeding VREFP, not by the 24 bits, and nothing has been measured on hardware. <a href="https://github.com/aftab-999/embedded-board-projects/tree/main/p4-daq-node">Board, schematic and firmware</a>.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 10</p>
+    <h3 class="project-name">RTOS sensor node</h3>
+    <p class="status status-design">Designed and host-tested, not run on hardware</p>
+    <p class="tech">STM32F103C8T6 &middot; FreeRTOS 10.5.1 &middot; LIS3DH over I2C &middot; IWDG &middot; register-level board layer</p>
+    <p class="p">A 100 Hz accelerometer pipeline across four preemptible tasks: sample, process, log and health. The I2C bus is shared through a mutex, the queues are depth-limited with a bounded wait so a slow consumer drops frames instead of stalling the sampler, and the watchdog is kicked only while all four task heartbeats are fresh. Telemetry leaves on USART1 as framed binary with a CRC-16, and the receiver resynchronises after corruption.</p>
+    <p class="p">The point of the project is a measurement: the same three-task scenario runs twice at boot, once with a binary semaphore and once with a mutex, and the high-priority task waits 48 ms against 18 ms. The 185 host checks assert those numbers by running the real task code under a deterministic FreeRTOS kernel model, and the firmware also compiles clean against the real FreeRTOS 10.5.1 and ST headers. No board has run it, so no IWDG has expired and the scheduling budgets come from bus speeds, not from silicon. <a href="https://github.com/aftab-999/sensor-node-rtos">Code, write-up and scheduling analysis</a>.</p>
+  </section>
+
+  <section class="project">
+    <p class="group-label">Project 11</p>
+    <h3 class="project-name">CAN bus lab</h3>
+    <p class="status status-design">Designed and host-tested, not run on hardware</p>
+    <p class="tech">CAN 2.0B at 500 kbit/s &middot; three nodes &middot; DBC-generated codecs &middot; bxCAN filters &middot; bus model</p>
+    <p class="p">A three-node network, motor controller, sensor node and gateway, with the message set defined once in a DBC file and the C codecs generated from it, so no message layout is written twice. The bus model resolves arbitration bit by bit and prints which node lost and at which identifier bit: the gateway's 0x080 command beats the motor's 0x180 status at bit 8 every time they are offered in the same slot. bxCAN 32-bit mask and 16-bit list filters are modelled, and a node is driven through error-passive, bus-off and the 128 x 11 recovery.</p>
+    <p class="p">119 host checks cover bit timing, filters, arbitration, traffic and the codec, including the exact bytes for a 1500 rpm, 4200 mA, 65 degC frame and a separate Motorola byte-order path. It is a frame-level model with a bit-level arbitration decision: no bit stuffing, no transceiver, no termination resistor, and the bxCAN register driver is not in the repository. <a href="https://github.com/aftab-999/can-bus-lab">Code, DBC and write-up</a>.</p>
   </section>
 
   <section class="group">
@@ -142,7 +190,7 @@
     <p class="cert"><span class="cert-label">Certification</span>ECEP, Emertxe Certified Embedded Professional, Emertxe Information Technologies</p>
   </section>
 
-  <p class="closing">Project statuses checked 11 Dec 2026. BlackBox-RT has not run on hardware and the FM transceiver has not been built.</p>
+  <p class="closing">Project statuses checked 13 Dec 2026. No board in this set has run on hardware, and the FM transceiver has not been built.</p>
 
 </main>
 </body>
